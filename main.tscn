@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b4sjlpulderlx"]
+
+[ext_resource type="Script" uid="uid://bdmlo4fmsrrx1" path="res://node_2d.gd" id="1_ig7tw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y32ns"]
+size = Vector2(172, 162)
+
+[node name="Node2D" type="Node2D" unique_id=1463789720]
+script = ExtResource("1_ig7tw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1836139809]
+offset_right = 713.0
+offset_bottom = 1278.0
+
+[node name="Button" type="Button" parent="." unique_id=705534298]
+offset_left = 44.0
+offset_top = 66.0
+offset_right = 216.0
+offset_bottom = 228.0
+button_mask = 0
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="Button" unique_id=1771915469]
+position = Vector2(86, 81)
+shape = SubResource("RectangleShape2D_y32ns")
+
+[connection signal="pressed" from="Button/TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]
+[connection signal="released" from="Button/TouchScreenButton" to="." method="_on_touch_screen_button_released"]
