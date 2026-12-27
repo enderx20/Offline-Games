@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://bvkgr6a1f2fl7" path="res://bird.gd" id="4_56aqu"]
 [ext_resource type="Texture2D" uid="uid://dlybfm8d55cxi" path="res://bird/Bird1-1.png" id="5_awk1k"]
 [ext_resource type="PackedScene" uid="uid://brvi5af2nbm3n" path="res://bird/pipes.tscn" id="6_jmd6d"]
+[ext_resource type="Texture2D" uid="uid://des5nl0h6ajxj" path="res://bird/Sprite sheet for Basic Pack.png" id="7_kbd4q"]
+[ext_resource type="FontFile" uid="uid://bdoxg2i51if7p" path="res://bird/pixel-game.regular.otf" id="8_56aqu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
 texture = ExtResource("3_kbd4q")
@@ -188,6 +190,46 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_awk1k"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(257, 174, 95, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56aqu"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(158, 175.5, 101, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jmd6d"]
+size = Vector2(240, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2xlu"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(769, 64.5, 33, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ip77v"]
+size = Vector2(60, 65)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ghib"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(258, 174.5, 93, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps1cv"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(160, 208.5, 99, 31.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3qadx"]
+size = Vector2(280, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qadx"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(702, 64.5, 37, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqbbr"]
+size = Vector2(90, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ip77v"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(255, 176.5, 96, 34)
+
 [node name="Node2D" type="Node2D" unique_id=209204487]
 script = ExtResource("1_e0c3o")
 pipe_scene = ExtResource("6_jmd6d")
@@ -245,24 +287,172 @@ offset_top = 540.0
 offset_right = 368.0
 offset_bottom = 580.0
 
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GameOverPanel" unique_id=2112571963]
+layout_mode = 0
+offset_left = -256.0
+offset_top = -174.0
+offset_right = 370.0
+offset_bottom = 144.0
+texture = SubResource("AtlasTexture_awk1k")
+
 [node name="Label" type="Label" parent="CanvasLayer/GameOverPanel" unique_id=1925796901]
 layout_mode = 0
-offset_left = -204.0
-offset_top = -124.0
-offset_right = 284.0
-offset_bottom = 38.0
+offset_left = -179.0
+offset_top = -98.0
+offset_right = 309.0
+offset_bottom = 64.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_56aqu")
 text = "Game Over"
 resize_font_to_fit = true
 maximum_font_size = 300
 
-[node name="RestartTouch" type="TouchScreenButton" parent="CanvasLayer/GameOverPanel" unique_id=1046928268]
-position = Vector2(-80, 43)
+[node name="Retry" type="TextureButton" parent="CanvasLayer/GameOverPanel" unique_id=1454929635]
+layout_mode = 0
+offset_left = -39.0
+offset_top = 7.0
+offset_right = 222.0
+offset_bottom = 85.0
+texture_normal = SubResource("AtlasTexture_56aqu")
+stretch_mode = 0
 
-[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverPanel/RestartTouch" unique_id=1831929061]
-offset_right = 257.0
-offset_bottom = 66.0
+[node name="Label" type="Label" parent="CanvasLayer/GameOverPanel/Retry" unique_id=1934365164]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 4.0
+offset_right = 433.0
+offset_bottom = 80.0
+theme_override_fonts/font = ExtResource("8_56aqu")
+text = "Retry"
+resize_font_to_fit = true
+maximum_font_size = 300
+
+[node name="RestartTouch" type="TouchScreenButton" parent="CanvasLayer/GameOverPanel/Retry" unique_id=1046928268]
+position = Vector2(131, 39)
+shape = SubResource("RectangleShape2D_jmd6d")
+
+[node name="Home" type="TextureButton" parent="CanvasLayer/GameOverPanel" unique_id=2072394117]
+layout_mode = 0
+offset_left = -119.0
+offset_top = 3.0
+offset_right = -28.0
+offset_bottom = 88.0
+texture_normal = SubResource("AtlasTexture_x2xlu")
+stretch_mode = 0
+
+[node name="home_touch" type="TouchScreenButton" parent="CanvasLayer/GameOverPanel/Home" unique_id=1808185171]
+position = Vector2(41, 40)
+shape = SubResource("RectangleShape2D_ip77v")
+
+[node name="Best" type="Label" parent="CanvasLayer/GameOverPanel" unique_id=1854088239]
+layout_mode = 0
+offset_left = -402.0
+offset_top = 211.0
+offset_right = 515.0
+offset_bottom = 418.0
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 100
+text = "                    Best:
+                        0"
+horizontal_alignment = 1
+minimum_font_size = 30
+maximum_font_size = 300
+
+[node name="Menu" type="Control" parent="CanvasLayer" unique_id=1101013197]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 249.0
+offset_top = 451.0
+offset_right = 432.0
+offset_bottom = 623.0
+
+[node name="Outline" type="TextureRect" parent="CanvasLayer/Menu" unique_id=1466301903]
+layout_mode = 0
+offset_left = -193.0
+offset_top = -111.0
+offset_right = 433.0
+offset_bottom = 207.0
+texture = SubResource("AtlasTexture_8ghib")
+expand_mode = 1
+
+[node name="PlayButton" type="TextureButton" parent="CanvasLayer/Menu" unique_id=1637026771]
+layout_mode = 0
+offset_left = -55.0
+offset_top = 69.0
+offset_right = 260.0
+offset_bottom = 159.0
+texture_normal = SubResource("AtlasTexture_ps1cv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="PlayTouch" type="TouchScreenButton" parent="CanvasLayer/Menu/PlayButton" unique_id=2135050753]
+position = Vector2(154, 43)
+shape = SubResource("RectangleShape2D_3qadx")
+
+[node name="Label" type="Label" parent="CanvasLayer/Menu" unique_id=722620247]
+layout_mode = 0
+offset_left = -106.0
+offset_top = -21.0
+offset_right = 340.0
+offset_bottom = 118.0
+theme_override_fonts/font = ExtResource("8_56aqu")
+text = "Happy Bird"
+resize_font_to_fit = true
+maximum_font_size = 300
+
+[node name="Best" type="Label" parent="CanvasLayer/Menu" unique_id=1785598133]
+layout_mode = 0
+offset_left = -349.0
+offset_top = 221.0
+offset_right = 568.0
+offset_bottom = 428.0
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 100
+text = "                    Best:
+                        0"
+horizontal_alignment = 1
+minimum_font_size = 30
+maximum_font_size = 300
+
+[node name="TrophiesButton" type="TextureButton" parent="CanvasLayer/Menu" unique_id=1601146750]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 60.0
+offset_right = 367.0
+offset_bottom = 173.0
+texture_normal = SubResource("AtlasTexture_3qadx")
+stretch_mode = 0
+
+[node name="TrophiesTouch" type="TouchScreenButton" parent="CanvasLayer/Menu/TrophiesButton" unique_id=1396008454]
+position = Vector2(67, 52)
+shape = SubResource("RectangleShape2D_nqbbr")
+
+[node name="Trophies" type="Control" parent="CanvasLayer" unique_id=302002698]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 249.0
+offset_top = 451.0
+offset_right = 289.0
+offset_bottom = 491.0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Trophies" unique_id=517893797]
+layout_mode = 0
+offset_left = -207.0
+offset_top = -313.0
+offset_right = 419.0
+offset_bottom = 667.0
+texture = SubResource("AtlasTexture_ip77v")
+
+[node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies" unique_id=561024646]
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 40.0
 
 [connection signal="touched" from="Bird" to="." method="_on_bird_touched"]
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
-[connection signal="pressed" from="CanvasLayer/GameOverPanel/RestartTouch" to="." method="_on_restart_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameOverPanel/Retry/RestartTouch" to="." method="_on_restart_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameOverPanel/Home/home_touch" to="." method="_on_home_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/PlayButton/PlayTouch" to="." method="_on_play_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/TrophiesButton/TrophiesTouch" to="." method="_on_trophies_touch_pressed"]

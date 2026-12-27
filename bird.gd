@@ -11,8 +11,9 @@ var is_alive = true
 signal touched
 
 func _input(event: InputEvent) -> void:
-	if is_touched:
+	if not is_alive:
 		return
+	
 	if event is InputEventScreenTouch:
 		is_touched = event.pressed
 		if is_touched:
