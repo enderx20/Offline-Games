@@ -6,10 +6,11 @@ extends Node2D
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	pass
 
-@export var pipe_scene: PackedScene
+
 
 @export var min_y = 700.0
 @export var max_y = 400.0
@@ -24,7 +25,15 @@ func _process(delta: float) -> void:
 
 @onready var menu_panel: Control = $CanvasLayer/Menu
 
-@onready var trophies_panel: Control = $CanvasLayer/Menu/TrophiesButton/TrophiesTouch
+@onready var trophies_panel: Control = $CanvasLayer/Trophies
+
+
+
+@export var ground_maps: Array[TileMapLayer] = []
+@export var backgrounds: Array[TextureRect] = []
+static var current_map = 0
+
+@export var pipes: Array[PackedScene] = [] 
 
 var score = 0
 
@@ -32,6 +41,8 @@ const save_path = "user://best.cfg"
 var best = 0
 
 static var show_menu = true
+
+
 
 func save_best() -> void:
 	var config = ConfigFile.new()
@@ -45,11 +56,24 @@ func load_best() -> void:
 		var best_label2 : Label = $CanvasLayer/GameOverPanel/Best
 		best_label.text = "BEST:\n" + str(best)
 		best_label2.text = "BEST:\n" + str(best)
+		
+func apply_map() -> void:
+	for i in range(ground_maps.size()):
+		var is_active = (i == current_map)
+		ground_maps[i].enabled = is_active
+		backgrounds[i].visible = is_active
+	
+		
+func change_map(num) -> void:
+	current_map = num
+	apply_map()
 		 
  
 
 func _ready() -> void:
 	load_best()
+	trophies_panel.update_all_bars(best)
+	trophies_panel.visible = false
 	if show_menu:
 		menu_panel.visible = true
 		game_over_panel.visible = false
@@ -58,23 +82,26 @@ func _ready() -> void:
 		menu_panel.visible = false
 		game_over_panel.visible = false
 		get_tree().paused = false
+	show_menu = true
 
 func _on_pipe_timer_timeout() -> void:
+	var active_pipe = pipes[current_map]
 	
-	if pipe_scene == null:
+	if active_pipe == null:
 		return
 	var chance = randf()
 	
 	
 	if chance < 0.7:
-		var new_pipe = pipe_scene.instantiate()
+		
+		var new_pipe = active_pipe.instantiate()
 		new_pipe.position = Vector2(spawn_x, randf_range(min_y,max_y))
 		new_pipe.scored.connect(addScore)
 		add_child(new_pipe)
 	else:
 		pipe_timer.stop()
 		for i in range(2):
-			var new_pipe = pipe_scene.instantiate()
+			var new_pipe = active_pipe.instantiate()
 			new_pipe.position = Vector2(spawn_x, randf_range(min_y,max_y))
 			new_pipe.scored.connect(addScore)
 			add_child(new_pipe)
@@ -89,6 +116,7 @@ func addScore() -> void:
 	if score > best:
 		best = score
 		save_best()
+		trophies_panel.update_all_bars(best)
 	if score % 2 == 0:
 		pipe_timer.wait_time -= 0.01
 		print(pipe_timer.wait_time)
@@ -116,6 +144,7 @@ func _on_restart_touch_pressed() -> void:
 
 func _on_play_touch_pressed() -> void:
 	menu_panel.visible = false
+	
 	get_tree().paused = false
 	
 	 # Replace with function body.
@@ -128,5 +157,10 @@ func _on_home_touch_pressed() -> void:
 
 
 func _on_trophies_touch_pressed() -> void:
+	menu_panel.visible = false
 	trophies_panel.visible = true
+	
+
+
+	
 	
