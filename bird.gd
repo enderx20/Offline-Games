@@ -7,7 +7,7 @@ extends CharacterBody2D
 
 var is_touched = false
 var is_alive = true
-static var current_skin = 1
+static var current_skin = 0
 
 signal touched
 

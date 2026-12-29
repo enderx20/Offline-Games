@@ -4,14 +4,23 @@
 [ext_resource type="Texture2D" uid="uid://osbcfqljt73n" path="res://bird/Background7.png" id="2_jmd6d"]
 [ext_resource type="Texture2D" uid="uid://dbthkfs7rty6" path="res://bird/TileStyle1.png" id="3_kbd4q"]
 [ext_resource type="Script" uid="uid://bvkgr6a1f2fl7" path="res://bird.gd" id="4_56aqu"]
+[ext_resource type="PackedScene" uid="uid://o8ybbcnkm86l" path="res://bird/pipes3.tscn" id="4_an2xd"]
 [ext_resource type="PackedScene" uid="uid://dg015twhqugfo" path="res://bird/pipes2.tscn" id="4_x2xlu"]
 [ext_resource type="Texture2D" uid="uid://dlybfm8d55cxi" path="res://bird/Bird1-1.png" id="5_awk1k"]
+[ext_resource type="PackedScene" uid="uid://cemmkr8ffrkjs" path="res://bird/pipes4.tscn" id="5_e1h40"]
 [ext_resource type="Texture2D" uid="uid://di1nsjqskrokv" path="res://bird/Background9.png" id="5_x2xlu"]
+[ext_resource type="Texture2D" uid="uid://bqka6xk3b5s35" path="res://bird/Background8.png" id="6_a45ik"]
 [ext_resource type="PackedScene" uid="uid://brvi5af2nbm3n" path="res://bird/pipes.tscn" id="6_jmd6d"]
 [ext_resource type="Texture2D" uid="uid://des5nl0h6ajxj" path="res://bird/Sprite sheet for Basic Pack.png" id="7_kbd4q"]
 [ext_resource type="FontFile" uid="uid://bdoxg2i51if7p" path="res://bird/pixel-game.regular.otf" id="8_56aqu"]
+[ext_resource type="Texture2D" uid="uid://ljytn70xlhkn" path="res://bird/Background10.png" id="8_u34tl"]
 [ext_resource type="Texture2D" uid="uid://byi3b4fna824g" path="res://bird/Bird1-5.png" id="10_3qadx"]
 [ext_resource type="Script" uid="uid://0bux48fhdf2m" path="res://bird/trophies.gd" id="12_ip77v"]
+[ext_resource type="Texture2D" uid="uid://lc5s5en47g48" path="res://bird/bird1-8.png" id="12_ws25x"]
+[ext_resource type="Script" uid="uid://cpfebl6f0gtwl" path="res://bird/map_change.gd" id="13_nqbbr"]
+[ext_resource type="Texture2D" uid="uid://cvukvbmes7e2q" path="res://bird/Tiles2.png" id="15_an2xd"]
+[ext_resource type="Texture2D" uid="uid://di2ivv06lyhm5" path="res://bird/Bird1-6.png" id="15_gjd4v"]
+[ext_resource type="Texture2D" uid="uid://b7nc26h7lcbpd" path="res://bird/Tiles3.png" id="19_e1h40"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
 texture = ExtResource("3_kbd4q")
@@ -158,6 +167,38 @@ region = Rect2(16, 0, 16, 16)
 atlas = ExtResource("10_3qadx")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wje7m"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kwuwp"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vank8"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37ydi"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6y6ju"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cj7ac"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dv56"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7vm8"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_rfot0"]
 atlas = ExtResource("5_awk1k")
 region = Rect2(0, 0, 16, 16)
@@ -190,6 +231,38 @@ region = Rect2(32, 0, 16, 16)
 atlas = ExtResource("10_3qadx")
 region = Rect2(48, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dhgg3"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qa3ob"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d40pu"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2oqt"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qf5v1"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58ikb"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy35k"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hk26"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(48, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_bm8pf"]
 animations = [{
 "frames": [{
@@ -206,7 +279,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_nidqr")
 }],
 "loop": 1,
-"name": &"falling1",
+"name": &"falling0",
 "speed": 5.0
 }, {
 "frames": [{
@@ -223,7 +296,41 @@ animations = [{
 "texture": SubResource("AtlasTexture_f05aw")
 }],
 "loop": 1,
+"name": &"falling1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wje7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kwuwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vank8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37ydi")
+}],
+"loop": 1,
 "name": &"falling2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6y6ju")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cj7ac")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dv56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7vm8")
+}],
+"loop": 1,
+"name": &"falling3",
 "speed": 5.0
 }, {
 "frames": [{
@@ -240,7 +347,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_7wihv")
 }],
 "loop": 1,
-"name": &"flying1",
+"name": &"flying0",
 "speed": 5.0
 }, {
 "frames": [{
@@ -257,7 +364,41 @@ animations = [{
 "texture": SubResource("AtlasTexture_5375q")
 }],
 "loop": 1,
+"name": &"flying1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dhgg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qa3ob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d40pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2oqt")
+}],
+"loop": 1,
 "name": &"flying2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qf5v1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58ikb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy35k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hk26")
+}],
+"loop": 1,
+"name": &"flying3",
 "speed": 5.0
 }]
 
@@ -301,6 +442,9 @@ size = Vector2(90, 80)
 atlas = ExtResource("7_kbd4q")
 region = Rect2(835, 34, 26, 31)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ex131"]
+size = Vector2(74, 78)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_x62vo"]
 atlas = ExtResource("7_kbd4q")
 region = Rect2(480, 5, 16.5, 7.5)
@@ -343,6 +487,47 @@ size = Vector2(80, 80)
 [sub_resource type="AtlasTexture" id="AtlasTexture_e1h40"]
 atlas = ExtResource("7_kbd4q")
 region = Rect2(480, 5, 16.5, 7.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4pfuk"]
+atlas = ExtResource("10_3qadx")
+region = Rect2(0, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysdq0"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(0, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qimcf"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(0, 0, 16, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r5ef"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(162, 176, 94, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a45ik"]
+size = Vector2(70, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_an2xd"]
+size = Vector2(70, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdqn4"]
+atlas = ExtResource("5_awk1k")
+region = Rect2(0, -3, 16, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vank8"]
+size = Vector2(80, 60)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmf7o"]
+atlas = ExtResource("10_3qadx")
+region = Rect2(0, -3, 16, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qoxr"]
+atlas = ExtResource("12_ws25x")
+region = Rect2(0, -3, 16, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rvhp"]
+atlas = ExtResource("15_gjd4v")
+region = Rect2(0, -3, 16, 25)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_awk1k"]
 texture = ExtResource("3_kbd4q")
@@ -565,12 +750,147 @@ texture = ExtResource("3_kbd4q")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_x2xlu")
 
-[node name="Node2D" type="Node2D" unique_id=209204487 node_paths=PackedStringArray("ground_maps", "backgrounds")]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e1h40"]
+texture = ExtResource("15_an2xd")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_u34tl"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_e1h40")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u34tl"]
+texture = ExtResource("19_e1h40")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_x62vo"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_u34tl")
+
+[node name="Node2D" type="Node2D" unique_id=209204487 node_paths=PackedStringArray("ground_maps", "backgrounds", "map_menu")]
 position = Vector2(-1, 0)
 script = ExtResource("1_e0c3o")
-ground_maps = [NodePath("Ground1"), NodePath("Ground2")]
-backgrounds = [NodePath("Background1"), NodePath("Background2")]
-pipes = Array[PackedScene]([ExtResource("6_jmd6d"), ExtResource("4_x2xlu")])
+ground_maps = [NodePath("Ground1"), NodePath("Ground2"), NodePath("Ground3"), NodePath("Ground4")]
+backgrounds = [NodePath("Background1"), NodePath("Background2"), NodePath("Background3"), NodePath("Background4")]
+pipes = Array[PackedScene]([ExtResource("6_jmd6d"), ExtResource("4_x2xlu"), ExtResource("4_an2xd"), ExtResource("5_e1h40")])
+map_menu = NodePath("CanvasLayer/MapChange")
 
 [node name="Background1" type="TextureRect" parent="." unique_id=2011376820]
 offset_right = 715.0
@@ -582,6 +902,18 @@ visible = false
 offset_right = 719.0
 offset_bottom = 962.0
 texture = ExtResource("5_x2xlu")
+
+[node name="Background3" type="TextureRect" parent="." unique_id=793051538]
+visible = false
+offset_right = 716.0
+offset_bottom = 960.0
+texture = ExtResource("6_a45ik")
+
+[node name="Background4" type="TextureRect" parent="." unique_id=2106921842]
+visible = false
+offset_right = 723.0
+offset_bottom = 996.0
+texture = ExtResource("8_u34tl")
 
 [node name="Ground1" type="TileMapLayer" parent="." unique_id=518650247]
 position = Vector2(-0.9999999, 0)
@@ -597,12 +929,12 @@ script = ExtResource("4_56aqu")
 position = Vector2(-33.25001, -31.250015)
 scale = Vector2(7.0312495, 6.906248)
 sprite_frames = SubResource("SpriteFrames_bm8pf")
-animation = &"flying2"
+animation = &"falling3"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Bird" unique_id=1157270030]
 position = Vector2(-32.499996, -30.02019)
 scale = Vector2(0.6770833, 0.64305156)
-polygon = PackedVector2Array(12, 11, 45, 54, 81, 32, 90, 21, 90, -1, 78, -11, 67, -32, 56, -53, 44, -65, 22, -77, -13, -75, -33, -65, -46, -52, -57, -42, -68, -32, -90, -21, -90, 0, -78, 11, -66, 21, -56, 32, -45, 42, -20, 55, 45, 54)
+polygon = PackedVector2Array(9.046143, 24.995789, 42.046143, 67.99579, 78.04614, 45.99579, 87.04614, 34.99579, 87.04614, 12.995789, 75.04614, 2.9957886, 64.04614, -18.004211, 53.046143, -39.00421, 41.046143, -51.00421, 19.046143, -63.00421, -15.953857, -61.00421, -35.953857, -51.00421, -48.953857, -38.00421, -59.953857, -28.004211, -70.95386, -18.004211, -92.95386, -7.0042114, -92.95386, 13.995789, -80.95386, 24.995789, -68.95386, 34.99579, -58.953857, 45.99579, -47.953857, 55.99579, -22.953857, 68.99579, 42.046143, 67.99579)
 
 [node name="PipeTimer" type="Timer" parent="." unique_id=414995831]
 wait_time = 4.0
@@ -611,8 +943,8 @@ autostart = true
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=164981781]
 
 [node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1296053451]
-offset_left = 214.0
-offset_top = 22.0
+offset_left = 188.0
+offset_top = 64.0
 offset_right = 475.0
 offset_bottom = 181.0
 text = "0"
@@ -704,6 +1036,7 @@ maximum_font_size = 300
 
 [node name="Menu" type="Control" parent="CanvasLayer" unique_id=1101013197]
 process_mode = 2
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 249.0
@@ -781,6 +1114,10 @@ offset_bottom = 165.0
 texture_normal = SubResource("AtlasTexture_77tvm")
 stretch_mode = 0
 
+[node name="MapChangeTouch" type="TouchScreenButton" parent="CanvasLayer/Menu/MapChange" unique_id=719387089]
+position = Vector2(44, 43)
+shape = SubResource("RectangleShape2D_ex131")
+
 [node name="Trophies" type="Control" parent="CanvasLayer" unique_id=302002698]
 process_mode = 2
 visible = false
@@ -829,7 +1166,7 @@ theme_override_constants/separation = 26
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_56aqu")
 theme_override_font_sizes/font_size = 50
-text = "Get 20 score"
+text = "Get 10 score"
 
 [node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement1" unique_id=561024646]
 custom_minimum_size = Vector2(140, 50)
@@ -845,6 +1182,277 @@ texture = ExtResource("5_x2xlu")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Achievement2" type="HBoxContainer" parent="CanvasLayer/Trophies/AchievementsContainer" unique_id=1869504544]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Label" type="Label" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement2" unique_id=25267737]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 50
+text = "Get 15 score"
+
+[node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement2" unique_id=2035698063]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_e1h40")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement2" unique_id=483036981]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = SubResource("AtlasTexture_4pfuk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Achievement3" type="HBoxContainer" parent="CanvasLayer/Trophies/AchievementsContainer" unique_id=960719604]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Label" type="Label" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement3" unique_id=1444537303]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 50
+text = "Get 30 score"
+
+[node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement3" unique_id=311935448]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_e1h40")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement3" unique_id=667471107]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("6_a45ik")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Achievement4" type="HBoxContainer" parent="CanvasLayer/Trophies/AchievementsContainer" unique_id=1363139608]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Label" type="Label" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement4" unique_id=1511475998]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 50
+text = "Get 35 score"
+
+[node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement4" unique_id=754377270]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_e1h40")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement4" unique_id=1320584334]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = SubResource("AtlasTexture_ysdq0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Achievement5" type="HBoxContainer" parent="CanvasLayer/Trophies/AchievementsContainer" unique_id=963251789]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Label" type="Label" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement5" unique_id=797071532]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 50
+text = "Get 50 score"
+
+[node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement5" unique_id=1224789450]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_e1h40")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement5" unique_id=1000025752]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("8_u34tl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Achievement6" type="HBoxContainer" parent="CanvasLayer/Trophies/AchievementsContainer" unique_id=89004519]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Label" type="Label" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement6" unique_id=1922131079]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 50
+text = "Get 55 score"
+
+[node name="ProgressBar" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement6" unique_id=1107139037]
+custom_minimum_size = Vector2(140, 50)
+layout_mode = 2
+texture = SubResource("AtlasTexture_e1h40")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement6" unique_id=1709117766]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = SubResource("AtlasTexture_qimcf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MapChange" type="Control" parent="CanvasLayer" unique_id=504155358 node_paths=PackedStringArray("map_buttons", "bird", "skin_buttons", "game_manager")]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("13_nqbbr")
+map_buttons = [NodePath("MapsContainer/Map1"), NodePath("MapsContainer/Map2"), NodePath("MapsContainer/Map3"), NodePath("MapsContainer/Map4")]
+bird = NodePath("../../Bird")
+skin_buttons = [NodePath("SkinsContainer/Skin1"), NodePath("SkinsContainer/Skin2"), NodePath("SkinsContainer/Skin3"), NodePath("SkinsContainer/Skin4")]
+game_manager = NodePath("../..")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MapChange" unique_id=272693798]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 117.0
+offset_top = 237.0
+offset_right = 603.0
+offset_bottom = 910.0
+texture = SubResource("AtlasTexture_4r5ef")
+
+[node name="Title" type="Label" parent="CanvasLayer/MapChange" unique_id=1278583832]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 331.0
+offset_right = 518.0
+offset_bottom = 407.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 64
+text = "Maps"
+
+[node name="Title2" type="Label" parent="CanvasLayer/MapChange" unique_id=1322682195]
+layout_mode = 0
+offset_left = 275.0
+offset_top = 512.0
+offset_right = 513.0
+offset_bottom = 588.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_56aqu")
+theme_override_font_sizes/font_size = 64
+text = "Skins"
+
+[node name="Home" type="TextureButton" parent="CanvasLayer/MapChange" unique_id=92886446]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 681.0
+offset_right = 385.0
+offset_bottom = 801.0
+texture_normal = SubResource("AtlasTexture_gjd4v")
+stretch_mode = 0
+
+[node name="Home_touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/Home" unique_id=700112223]
+position = Vector2(57, 53)
+shape = SubResource("RectangleShape2D_56aqu")
+
+[node name="MapsContainer" type="HBoxContainer" parent="CanvasLayer/MapChange" unique_id=1242993503]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 394.0
+offset_right = 561.0
+offset_bottom = 484.0
+
+[node name="Map1" type="TextureRect" parent="CanvasLayer/MapChange/MapsContainer" unique_id=1650058512]
+custom_minimum_size = Vector2(70, 15)
+layout_mode = 2
+texture = ExtResource("2_jmd6d")
+expand_mode = 1
+
+[node name="Map1Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/MapsContainer/Map1" unique_id=200934417]
+position = Vector2(34, 45)
+shape = SubResource("RectangleShape2D_a45ik")
+
+[node name="Map2" type="TextureRect" parent="CanvasLayer/MapChange/MapsContainer" unique_id=988727238]
+custom_minimum_size = Vector2(70, 15)
+layout_mode = 2
+texture = ExtResource("5_x2xlu")
+expand_mode = 1
+
+[node name="Map2Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/MapsContainer/Map2" unique_id=1799483293]
+position = Vector2(35, 47)
+shape = SubResource("RectangleShape2D_an2xd")
+
+[node name="Map3" type="TextureRect" parent="CanvasLayer/MapChange/MapsContainer" unique_id=1271594066]
+custom_minimum_size = Vector2(70, 15)
+layout_mode = 2
+texture = ExtResource("6_a45ik")
+expand_mode = 1
+
+[node name="Map3Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/MapsContainer/Map3" unique_id=1870297044]
+position = Vector2(35, 47)
+shape = SubResource("RectangleShape2D_an2xd")
+
+[node name="Map4" type="TextureRect" parent="CanvasLayer/MapChange/MapsContainer" unique_id=990438741]
+custom_minimum_size = Vector2(70, 15)
+layout_mode = 2
+texture = ExtResource("8_u34tl")
+expand_mode = 1
+
+[node name="Map4Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/MapsContainer/Map4" unique_id=780398017]
+position = Vector2(35, 47)
+shape = SubResource("RectangleShape2D_an2xd")
+
+[node name="SkinsContainer" type="HBoxContainer" parent="CanvasLayer/MapChange" unique_id=301276287]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 577.0
+offset_right = 555.0
+offset_bottom = 691.0
+
+[node name="Skin1" type="TextureRect" parent="CanvasLayer/MapChange/SkinsContainer" unique_id=720242998]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+texture = SubResource("AtlasTexture_hdqn4")
+expand_mode = 1
+
+[node name="Skin1Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/SkinsContainer/Skin1" unique_id=924488547]
+position = Vector2(41, 51)
+shape = SubResource("RectangleShape2D_vank8")
+
+[node name="Skin2" type="TextureRect" parent="CanvasLayer/MapChange/SkinsContainer" unique_id=1078980663]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+texture = SubResource("AtlasTexture_kmf7o")
+expand_mode = 1
+
+[node name="Skin2Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/SkinsContainer/Skin2" unique_id=1578503795]
+position = Vector2(41, 51)
+shape = SubResource("RectangleShape2D_vank8")
+
+[node name="Skin3" type="TextureRect" parent="CanvasLayer/MapChange/SkinsContainer" unique_id=1171834582]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+texture = SubResource("AtlasTexture_2qoxr")
+expand_mode = 1
+
+[node name="Skin3Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/SkinsContainer/Skin3" unique_id=2085532716]
+position = Vector2(41, 51)
+shape = SubResource("RectangleShape2D_vank8")
+
+[node name="Skin4" type="TextureRect" parent="CanvasLayer/MapChange/SkinsContainer" unique_id=1189232064]
+custom_minimum_size = Vector2(80, 100)
+layout_mode = 2
+texture = SubResource("AtlasTexture_6rvhp")
+expand_mode = 1
+
+[node name="Skin4Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/SkinsContainer/Skin4" unique_id=655668478]
+position = Vector2(41, 51)
+shape = SubResource("RectangleShape2D_vank8")
+
 [node name="TopCollison" type="TileMapLayer" parent="." unique_id=1062975399]
 scale = Vector2(5, 5)
 tile_map_data = PackedByteArray("AAAAAP7/AAACAAIAAAABAP7/AAACAAIAAAACAP7/AAACAAIAAAADAP7/AAACAAIAAAAEAP7/AAACAAIAAAAFAP7/AAACAAIAAAAGAP7/AAACAAIAAAAHAP7/AAACAAIAAAAIAP7/AAACAAIAAAAJAP7/AAACAAIAAAA=")
@@ -856,10 +1464,32 @@ tile_map_data = PackedByteArray("AAAAAAwAAAAOAAEAAAABAAwAAAAOAAEAAAACAAwAAAAOAAE
 enabled = false
 tile_set = SubResource("TileSet_awk1k")
 
+[node name="Ground3" type="TileMapLayer" parent="." unique_id=260185595]
+scale = Vector2(5, 5)
+tile_map_data = PackedByteArray("AAAAAAwAAAABAAAAAAABAAwAAAABAAAAAAACAAwAAAABAAAAAAADAAwAAAABAAAAAAAEAAwAAAABAAAAAAAFAAwAAAABAAAAAAAGAAwAAAABAAAAAAAHAAwAAAABAAAAAAAIAAwAAAABAAAAAAAAAA0AAAABAAEAAAABAA0AAAABAAEAAAACAA0AAAABAAEAAAADAA0AAAABAAEAAAAEAA0AAAABAAEAAAAFAA0AAAABAAEAAAAGAA0AAAABAAEAAAAHAA0AAAABAAEAAAAIAA0AAAABAAEAAAAAAA4AAAABAAEAAAABAA4AAAABAAEAAAACAA4AAAABAAEAAAADAA4AAAABAAEAAAAEAA4AAAABAAEAAAAFAA4AAAABAAEAAAAGAA4AAAABAAEAAAAHAA4AAAABAAEAAAAIAA4AAAABAAEAAAAIAA8AAAABAAEAAAAHAA8AAAABAAEAAAAGAA8AAAABAAEAAAAFAA8AAAABAAEAAAAEAA8AAAABAAEAAAADAA8AAAABAAEAAAACAA8AAAABAAEAAAABAA8AAAABAAEAAAAAAA8AAAABAAEAAAAAABAAAAABAAEAAAAAABEAAAABAAEAAAAAABIAAAABAAEAAAAAABMAAAABAAEAAAABABMAAAABAAEAAAABABIAAAABAAEAAAABABEAAAABAAEAAAABABAAAAABAAEAAAACABAAAAABAAEAAAACABEAAAABAAEAAAACABIAAAABAAEAAAACABMAAAABAAEAAAADABMAAAABAAEAAAADABIAAAABAAEAAAAEABIAAAABAAEAAAADABEAAAABAAEAAAADABAAAAABAAEAAAAEABAAAAABAAEAAAAEABEAAAABAAEAAAAEABMAAAABAAEAAAAFABMAAAABAAEAAAAFABIAAAABAAEAAAAFABEAAAABAAEAAAAFABAAAAABAAEAAAAGABAAAAABAAEAAAAGABEAAAABAAEAAAAGABIAAAABAAEAAAAGABMAAAABAAEAAAAHABMAAAABAAEAAAAIABMAAAABAAEAAAAIABIAAAABAAEAAAAIABEAAAABAAEAAAAIABAAAAABAAEAAAAHABAAAAABAAEAAAAHABEAAAABAAEAAAAHABIAAAABAAEAAAA=")
+enabled = false
+tile_set = SubResource("TileSet_u34tl")
+
+[node name="Ground4" type="TileMapLayer" parent="." unique_id=1064700254]
+scale = Vector2(5, 5)
+tile_map_data = PackedByteArray("AAAAAAwAAAABAAAAAAABAAwAAAABAAAAAAACAAwAAAABAAAAAAADAAwAAAABAAAAAAAEAAwAAAABAAAAAAAFAAwAAAABAAAAAAAGAAwAAAABAAAAAAAHAAwAAAABAAAAAAAIAAwAAAABAAAAAAAAAA0AAAABAAEAAAAAAA4AAAABAAEAAAAAAA8AAAABAAEAAAAAABAAAAABAAEAAAAAABEAAAABAAEAAAAAABIAAAABAAEAAAAAABMAAAABAAEAAAABABMAAAABAAEAAAABABIAAAABAAEAAAABABEAAAABAAEAAAABABAAAAABAAEAAAABAA8AAAABAAEAAAABAA4AAAABAAEAAAABAA0AAAABAAEAAAACAA0AAAABAAEAAAACAA4AAAABAAEAAAACAA8AAAABAAEAAAACABAAAAABAAEAAAACABEAAAABAAEAAAACABIAAAABAAEAAAACABMAAAABAAEAAAADABMAAAABAAEAAAADABIAAAABAAEAAAADABEAAAABAAEAAAADABAAAAABAAEAAAADAA8AAAABAAEAAAADAA4AAAABAAEAAAADAA0AAAABAAEAAAAEAA0AAAABAAEAAAAEAA4AAAABAAEAAAAEAA8AAAABAAEAAAAEABAAAAABAAEAAAAEABEAAAABAAEAAAAEABIAAAABAAEAAAAEABMAAAABAAEAAAAFABMAAAABAAEAAAAFABIAAAABAAEAAAAFABEAAAABAAEAAAAFABAAAAABAAEAAAAFAA8AAAABAAEAAAAFAA4AAAABAAEAAAAFAA0AAAABAAEAAAAGAA0AAAABAAEAAAAGAA4AAAABAAEAAAAGAA8AAAABAAEAAAAGABAAAAABAAEAAAAGABEAAAABAAEAAAAGABIAAAABAAEAAAAGABMAAAABAAEAAAAHABMAAAABAAEAAAAIABMAAAABAAEAAAAIABIAAAABAAEAAAAIABEAAAABAAEAAAAHABEAAAABAAEAAAAHABIAAAABAAEAAAAHABAAAAABAAEAAAAHAA8AAAABAAEAAAAHAA4AAAABAAEAAAAHAA0AAAABAAEAAAAIAA0AAAABAAEAAAAIAA4AAAABAAEAAAAIAA8AAAABAAEAAAAIABAAAAABAAEAAAA=")
+enabled = false
+tile_set = SubResource("TileSet_x62vo")
+
 [connection signal="touched" from="Bird" to="." method="_on_bird_touched"]
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/GameOverPanel/Retry/RestartTouch" to="." method="_on_restart_touch_pressed"]
 [connection signal="pressed" from="CanvasLayer/GameOverPanel/Home/home_touch" to="." method="_on_home_touch_pressed"]
 [connection signal="pressed" from="CanvasLayer/Menu/PlayButton/PlayTouch" to="." method="_on_play_touch_pressed"]
 [connection signal="pressed" from="CanvasLayer/Menu/TrophiesButton/TrophiesTouch" to="." method="_on_trophies_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/MapChange/MapChangeTouch" to="." method="_on_map_change_touch_pressed"]
 [connection signal="pressed" from="CanvasLayer/Trophies/Home/Home_touch" to="." method="_on_home_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/Home/Home_touch" to="." method="_on_home_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/MapsContainer/Map1/Map1Touch" to="CanvasLayer/MapChange" method="_on_map_1_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/MapsContainer/Map2/Map2Touch" to="CanvasLayer/MapChange" method="_on_map_2_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/MapsContainer/Map3/Map3Touch" to="CanvasLayer/MapChange" method="_on_map_3_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/MapsContainer/Map4/Map4Touch" to="CanvasLayer/MapChange" method="_on_map_4_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin1/Skin1Touch" to="CanvasLayer/MapChange" method="_on_skin_1_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin2/Skin2Touch" to="CanvasLayer/MapChange" method="_on_skin_2_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin3/Skin3Touch" to="CanvasLayer/MapChange" method="_on_skin_3_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin4/Skin4Touch" to="CanvasLayer/MapChange" method="_on_skin_4_touch_pressed"]

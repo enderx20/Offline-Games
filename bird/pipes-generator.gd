@@ -6,9 +6,8 @@ extends Node2D
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-@warning_ignore("unused_parameter")
-func _process(delta: float) -> void:
-	pass
+
+
 
 
 
@@ -27,13 +26,15 @@ func _process(delta: float) -> void:
 
 @onready var trophies_panel: Control = $CanvasLayer/Trophies
 
-
+@onready var map_change_panel: Control = $CanvasLayer/MapChange
 
 @export var ground_maps: Array[TileMapLayer] = []
 @export var backgrounds: Array[TextureRect] = []
 static var current_map = 0
 
 @export var pipes: Array[PackedScene] = [] 
+
+@export var map_menu: Control
 
 var score = 0
 
@@ -52,10 +53,14 @@ func load_best() -> void:
 	var config = ConfigFile.new()
 	if config.load(save_path) == OK:
 		best = config.get_value("stats","best",0)
-		var best_label : Label = $CanvasLayer/Menu/Best
-		var best_label2 : Label = $CanvasLayer/GameOverPanel/Best
-		best_label.text = "BEST:\n" + str(best)
-		best_label2.text = "BEST:\n" + str(best)
+	else:
+		best = 0
+	var best_label : Label = $CanvasLayer/Menu/Best
+	var best_label2 : Label = $CanvasLayer/GameOverPanel/Best
+	best_label.text = "BEST:\n" + str(best)
+	best_label2.text = "BEST:\n" + str(best)
+	
+		
 		
 func apply_map() -> void:
 	for i in range(ground_maps.size()):
@@ -74,6 +79,7 @@ func _ready() -> void:
 	load_best()
 	trophies_panel.update_all_bars(best)
 	trophies_panel.visible = false
+	map_change_panel.visible = false
 	if show_menu:
 		menu_panel.visible = true
 		game_over_panel.visible = false
@@ -164,3 +170,9 @@ func _on_trophies_touch_pressed() -> void:
 
 	
 	
+
+
+func _on_map_change_touch_pressed() -> void:
+	menu_panel.visible =false
+	map_change_panel.visible = true
+	map_menu.update_map_menu()# Replace with function body.
