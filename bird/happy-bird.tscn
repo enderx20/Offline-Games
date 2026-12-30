@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://brvi5af2nbm3n" path="res://bird/pipes.tscn" id="6_jmd6d"]
 [ext_resource type="Texture2D" uid="uid://des5nl0h6ajxj" path="res://bird/Sprite sheet for Basic Pack.png" id="7_kbd4q"]
 [ext_resource type="FontFile" uid="uid://bdoxg2i51if7p" path="res://bird/pixel-game.regular.otf" id="8_56aqu"]
-[ext_resource type="Texture2D" uid="uid://ljytn70xlhkn" path="res://bird/Background10.png" id="8_u34tl"]
+[ext_resource type="Texture2D" uid="uid://cb5vwlrp6tb86" path="res://bird/Background10.png" id="8_u34tl"]
 [ext_resource type="Texture2D" uid="uid://byi3b4fna824g" path="res://bird/Bird1-5.png" id="10_3qadx"]
 [ext_resource type="Script" uid="uid://0bux48fhdf2m" path="res://bird/trophies.gd" id="12_ip77v"]
 [ext_resource type="Texture2D" uid="uid://lc5s5en47g48" path="res://bird/bird1-8.png" id="12_ws25x"]
@@ -495,6 +495,9 @@ region = Rect2(0, 0, 16, 0)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ysdq0"]
 atlas = ExtResource("12_ws25x")
 region = Rect2(0, 0, 16, 0)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gjd4v"]
+load_path = "res://.godot/imported/Background10.png-d2ffbfb0285b303a100984b6cfb5388f.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qimcf"]
 atlas = ExtResource("15_gjd4v")
@@ -1274,7 +1277,7 @@ stretch_mode = 5
 [node name="Icon" type="TextureRect" parent="CanvasLayer/Trophies/AchievementsContainer/Achievement5" unique_id=1000025752]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-texture = ExtResource("8_u34tl")
+texture = SubResource("CompressedTexture2D_gjd4v")
 expand_mode = 1
 stretch_mode = 5
 
@@ -1399,7 +1402,7 @@ shape = SubResource("RectangleShape2D_an2xd")
 [node name="Map4" type="TextureRect" parent="CanvasLayer/MapChange/MapsContainer" unique_id=990438741]
 custom_minimum_size = Vector2(70, 15)
 layout_mode = 2
-texture = ExtResource("8_u34tl")
+texture = SubResource("CompressedTexture2D_gjd4v")
 expand_mode = 1
 
 [node name="Map4Touch" type="TouchScreenButton" parent="CanvasLayer/MapChange/MapsContainer/Map4" unique_id=780398017]

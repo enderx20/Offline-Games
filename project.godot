@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="offline-games"
-run/main_scene="uid://cogpclb7wujjt"
+run/main_scene="uid://7nii50n0gq53"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 

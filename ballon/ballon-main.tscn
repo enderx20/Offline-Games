@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://7nii50n0gq53"]
+
+[ext_resource type="Texture2D" uid="uid://o4gvx2af1wnt" path="res://ballon/ballon.png" id="1_de6jh"]
+[ext_resource type="Script" uid="uid://kp6w77xo4pyc" path="res://ballon/ballon.gd" id="1_p6ckl"]
+[ext_resource type="Script" uid="uid://08rhx2nm8usu" path="res://ballon/ballon_main.gd" id="1_uemav"]
+[ext_resource type="PackedScene" uid="uid://dxhesk6oxmmnw" path="res://ballon/spike.tscn" id="2_sqh2b"]
+
+[node name="BallonMain" type="Node2D" unique_id=533420266]
+script = ExtResource("1_uemav")
+spike_scene = ExtResource("2_sqh2b")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=151080140]
+offset_right = 721.0
+offset_bottom = 1536.0
+
+[node name="Ballon" type="CharacterBody2D" parent="." unique_id=75067167]
+position = Vector2(333, 910)
+script = ExtResource("1_p6ckl")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ballon" unique_id=1037922447]
+position = Vector2(2.5, 24.900023)
+scale = Vector2(5.34375, 5.28125)
+texture = ExtResource("1_de6jh")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ballon" unique_id=1980683859]
+position = Vector2(2.5, 24.900024)
+polygon = PackedVector2Array(-1, -1, 8, 35, 16, 41, 16, 55, 10, 63, -17, 63, -23, 52, -23, 41, -17, 36, -11, 31, -12, 10, -23, 10, -27, 4, -32, 0, -38, -11, -38, -43, -33, -52, -26, -60, -18, -67, -8, -70, 7, -68, 17, -63, 23, -58, 29, -49, 34, -41, 33, -11, 27, 0, 21, 6, 11, 13, 3, 16)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=356248781]
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
