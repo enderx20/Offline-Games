@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://cvukvbmes7e2q" path="res://bird/Tiles2.png" id="15_an2xd"]
 [ext_resource type="Texture2D" uid="uid://di2ivv06lyhm5" path="res://bird/Bird1-6.png" id="15_gjd4v"]
 [ext_resource type="Texture2D" uid="uid://b7nc26h7lcbpd" path="res://bird/Tiles3.png" id="19_e1h40"]
+[ext_resource type="Texture2D" uid="uid://btydjn8541m8p" path="res://ballon/pause.png" id="20_xmuc1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
 texture = ExtResource("3_kbd4q")
@@ -887,6 +888,10 @@ texture = ExtResource("19_e1h40")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_u34tl")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3v87"]
+atlas = ExtResource("7_kbd4q")
+region = Rect2(769, 65, 31, 32)
+
 [node name="Node2D" type="Node2D" unique_id=209204487 node_paths=PackedStringArray("ground_maps", "backgrounds", "map_menu")]
 position = Vector2(-1, 0)
 script = ExtResource("1_e0c3o")
@@ -935,7 +940,7 @@ sprite_frames = SubResource("SpriteFrames_bm8pf")
 animation = &"falling3"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Bird" unique_id=1157270030]
-position = Vector2(-32.499996, -30.02019)
+position = Vector2(-33.999996, -31.999987)
 scale = Vector2(0.6770833, 0.64305156)
 polygon = PackedVector2Array(9.046143, 24.995789, 42.046143, 67.99579, 78.04614, 45.99579, 87.04614, 34.99579, 87.04614, 12.995789, 75.04614, 2.9957886, 64.04614, -18.004211, 53.046143, -39.00421, 41.046143, -51.00421, 19.046143, -63.00421, -15.953857, -61.00421, -35.953857, -51.00421, -48.953857, -38.00421, -59.953857, -28.004211, -70.95386, -18.004211, -92.95386, -7.0042114, -92.95386, 13.995789, -80.95386, 24.995789, -68.95386, 34.99579, -58.953857, 45.99579, -47.953857, 55.99579, -22.953857, 68.99579, 42.046143, 67.99579)
 
@@ -1456,6 +1461,12 @@ expand_mode = 1
 position = Vector2(41, 51)
 shape = SubResource("RectangleShape2D_vank8")
 
+[node name="Pause" type="TouchScreenButton" parent="CanvasLayer" unique_id=1008454638]
+process_mode = 3
+position = Vector2(625.00006, -4)
+scale = Vector2(0.048828103, 0.04638672)
+texture_normal = ExtResource("20_xmuc1")
+
 [node name="TopCollison" type="TileMapLayer" parent="." unique_id=1062975399]
 scale = Vector2(5, 5)
 tile_map_data = PackedByteArray("AAAAAP7/AAACAAIAAAABAP7/AAACAAIAAAACAP7/AAACAAIAAAADAP7/AAACAAIAAAAEAP7/AAACAAIAAAAFAP7/AAACAAIAAAAGAP7/AAACAAIAAAAHAP7/AAACAAIAAAAIAP7/AAACAAIAAAAJAP7/AAACAAIAAAA=")
@@ -1479,6 +1490,11 @@ tile_map_data = PackedByteArray("AAAAAAwAAAABAAAAAAABAAwAAAABAAAAAAACAAwAAAABAAA
 enabled = false
 tile_set = SubResource("TileSet_x62vo")
 
+[node name="Home" type="TouchScreenButton" parent="." unique_id=180559226]
+process_mode = 3
+scale = Vector2(2.903226, 2.84375)
+texture_normal = SubResource("AtlasTexture_b3v87")
+
 [connection signal="touched" from="Bird" to="." method="_on_bird_touched"]
 [connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/GameOverPanel/Retry/RestartTouch" to="." method="_on_restart_touch_pressed"]
@@ -1496,3 +1512,5 @@ tile_set = SubResource("TileSet_x62vo")
 [connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin2/Skin2Touch" to="CanvasLayer/MapChange" method="_on_skin_2_touch_pressed"]
 [connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin3/Skin3Touch" to="CanvasLayer/MapChange" method="_on_skin_3_touch_pressed"]
 [connection signal="pressed" from="CanvasLayer/MapChange/SkinsContainer/Skin4/Skin4Touch" to="CanvasLayer/MapChange" method="_on_skin_4_touch_pressed"]
+[connection signal="pressed" from="CanvasLayer/Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Home" to="." method="_on_home_pressed"]

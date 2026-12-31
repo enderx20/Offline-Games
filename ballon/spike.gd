@@ -4,6 +4,8 @@ extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var base_collision: CollisionPolygon2D = $CollisionPolygon2D
+
+signal touched
 # Called when the node enters the scene tree for the first time.
 
 var total_width = 0.0
@@ -41,4 +43,4 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Ballon":
-		get_tree().reload_current_scene() # Replace with function body.
+		touched.emit() # Replace with function body.

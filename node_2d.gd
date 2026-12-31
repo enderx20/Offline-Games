@@ -15,3 +15,7 @@ func _ready() -> void:
 
 func _on_happy_bird_touch_pressed() -> void:
 	get_tree().change_scene_to_file('res://bird/happy-bird.tscn') # Replace with function body.
+
+
+func _on_ballon_touch_pressed() -> void:
+	get_tree().change_scene_to_file("res://ballon/ballon-main.tscn") # Replace with function body.

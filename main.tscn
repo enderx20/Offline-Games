@@ -3,13 +3,14 @@
 [ext_resource type="Script" uid="uid://bdmlo4fmsrrx1" path="res://node_2d.gd" id="1_ig7tw"]
 [ext_resource type="FontFile" uid="uid://bdoxg2i51if7p" path="res://bird/pixel-game.regular.otf" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://bojhyaxjbgcaf" path="res://bird/happybird-banner.png" id="3_h2yge"]
+[ext_resource type="Texture2D" uid="uid://daq1b1j8bm7wl" path="res://ballon/ballon_banner.png" id="4_1bvp3"]
 
 [node name="Node2D" type="Node2D" unique_id=1463789720]
 script = ExtResource("1_ig7tw")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1836139809]
 offset_right = 713.0
-offset_bottom = 1278.0
+offset_bottom = 1640.0
 
 [node name="Label" type="Label" parent="." unique_id=1569686355]
 offset_left = 37.0
@@ -28,4 +29,10 @@ position = Vector2(5.9999995, 321)
 scale = Vector2(0.20341437, 0.23697916)
 texture_normal = ExtResource("3_h2yge")
 
+[node name="BallonTouch" type="TouchScreenButton" parent="." unique_id=1656492584]
+position = Vector2(0.99999905, 660.00006)
+scale = Vector2(0.20775461, 0.23177083)
+texture_normal = ExtResource("4_1bvp3")
+
 [connection signal="pressed" from="happyBirdTouch" to="." method="_on_happy_bird_touch_pressed"]
+[connection signal="pressed" from="BallonTouch" to="." method="_on_ballon_touch_pressed"]

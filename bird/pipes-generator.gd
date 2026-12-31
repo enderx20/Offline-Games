@@ -47,12 +47,13 @@ static var show_menu = true
 
 func save_best() -> void:
 	var config = ConfigFile.new()
-	config.set_value("stats", "best", best)
+	config.load(save_path)
+	config.set_value("stats-bird", "best", best)
 	config.save(save_path)
 func load_best() -> void:
 	var config = ConfigFile.new()
 	if config.load(save_path) == OK:
-		best = config.get_value("stats","best",0)
+		best = config.get_value("stats-bird","best",0)
 	else:
 		best = 0
 	var best_label : Label = $CanvasLayer/Menu/Best
@@ -176,3 +177,15 @@ func _on_map_change_touch_pressed() -> void:
 	menu_panel.visible =false
 	map_change_panel.visible = true
 	map_menu.update_map_menu()# Replace with function body.
+
+
+func _on_pause_pressed() -> void:
+	if get_tree().paused:
+		get_tree().paused = false
+	else:
+		get_tree().paused = true # Replace with function body.
+
+
+func _on_home_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://main.tscn") # Replace with function body.
