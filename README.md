@@ -12,7 +12,20 @@ This project features 2 very popular games. Happy bird where you fly through the
 
 # Setup
 
-Download the game from [release page](https://github.com/enderx20/EndlessGames/releases/tag/1.0) and install it on your Android phone.
+You will need:
+
+- Android phone or an emulator
+- Apk file from the [release page](https://github.com/enderx20/EndlessGames/releases/tag/1.0)
+
+Installing:
+
+- Download the apk file on your phone or transfer it using a USB cable.
+
+- Open the file and follow instructions shown on the screen.
+
+- Now you should see a new app on your home screen.
+
+Now you can open it and play all of the games.
 
 
 
